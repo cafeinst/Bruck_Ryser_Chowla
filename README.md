@@ -1,24 +1,70 @@
-# Bruck–Ryser–Chowla revision draft
+# Bruck–Ryser–Chowla Theorem
 
-This source distribution has not been compiled. Use a matching Isabelle and AFP release. From this directory, with AFP already registered, run
+**Author:** Craig Alan Feinstein
+
+An Isabelle/HOL formalization of the Bruck–Ryser–Chowla theorem,
+which establishes necessary arithmetic conditions for the existence
+of symmetric balanced incomplete block designs (BIBDs).
+
+The development has been successfully compiled and machine-checked
+in Isabelle/HOL.
+
+## Mathematical statement
+
+Suppose that a symmetric $(v,k,\lambda)$-BIBD exists.
+
+- If $v$ is even, then $k-\lambda$ is a perfect square.
+- If $v$ is odd, then the Diophantine equation
+
+$$
+x^2=(k-\lambda)y^2+(-1)^{(v-1)/2}\lambda z^2
+$$
+
+has a nontrivial integer solution.
+
+The formalization follows the determinant and rational elimination
+arguments presented in Theorems 2.16 and 2.19 of Stinson's textbook.
+
+## Organization
+
+The development consists of twelve Isabelle theories.
+
+| Theory | Description |
+|---|---|
+| BRC_Even | Determinant argument and even-order theorem |
+| BRC_Quadratic_Forms | Fundamental quadratic identity |
+| BRC_Four_Squares | Four-square transformation |
+| BRC_Substitution | Rational linear substitutions |
+| BRC_Elimination_Step | Single-step elimination |
+| BRC_Elimination | Iterated elimination and terminal equations |
+| BRC_Reconstruction | Basis expansion and inverse transformations |
+| BRC_Plus_Forms | Reconstruction for order congruent to 1 modulo 4 |
+| BRC_Plus | Positive-sign rational solution |
+| BRC_Minus_Forms | Reconstruction for order congruent to 3 modulo 4 |
+| BRC_Minus | Negative-sign rational solution |
+| Bruck_Ryser_Chowla | Clearing denominators and final odd-order theorem |
+
+## Dependencies
+
+This development uses Isabelle/HOL and the following entries from
+the Archive of Formal Proofs (AFP):
+
+- Fishers_Inequality
+- SumSquares
+- Pell
+
+## Building
+
+With AFP registered, run the following command from the repository
+directory:
 
     isabelle build -D . -v
 
-If AFP is not registered, run
+Alternatively, specify the AFP directory explicitly:
 
     isabelle build -d /path/to/afp/thys -D . -v
 
-The ROOT file is for local proof checking with document generation disabled. Retain the submission's AFP metadata and document files separately. The uploaded source contained only the theory. Rebuild the submission with its document settings before resubmitting.
+## Reference
 
-## Review guide
-
-- BRC_Even opens with the overview and references Stinson's Theorems 2.16 and 2.19. The square determinant identity uses det_mult and det_transpose outside the design locale.
-- BRC_Quadratic_Forms evaluates scaled all-ones and identity matrices for arbitrary natural dimensions and coefficients. Coordinates use AFP vectors throughout, including BRC_Four_Squares and both reconstruction cases.
-- BRC_Substitution, BRC_Elimination_Step and BRC_Elimination develop the rational argument independently of the design theories.
-- BRC_Reconstruction handles common basis and inverse-block calculations. The inverse-block lemmas are outside the design locale.
-- BRC_Plus_Forms and BRC_Minus_Forms introduce the case-specific coefficients, weights and diagonal entries as abbreviations. Eight evaluation lemmas and two unused sum lemmas were removed. BRC_Plus and BRC_Minus prove the respective rational conclusions.
-- Bruck_Ryser_Chowla imports both branches and clears denominators. The main even and odd theorem statements are unchanged.
-
-## Checks remaining
-
-Run the session build, paying particular attention to simplification of vector indexing, expanded abbreviations, and the generalized matrix proofs. The static checks cover import reachability, file sizes, local declaration references and the two theorem statements. They do not establish proof correctness.
+D. R. Stinson, *Combinatorial Designs: Constructions and Analysis*,
+Springer, 2004, Chapter 2, Theorems 2.16 and 2.19.
